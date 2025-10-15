@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduKhush Registration Test - Multi Device</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-section, .info-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        input.error {
+            border-color: #ff4757;
+        }
+        
+        .error-message {
+            color: #ff4757;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error-result {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .device-info {
+            background: #f8f9fa;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .info-item {
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-label {
+            font-size: 11px;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .info-value {
+            font-size: 13px;
+            color: #333;
+            word-break: break-all;
+            margin-top: 4px;
+        }
+        
+        .password-strength {
+            height: 4px;
+            background: #eee;
+            border-radius: 2px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+        }
+        
+        .weak { background: #ff4757; width: 33%; }
+        .medium { background: #ffa502; width: 66%; }
+        .strong { background: #2ed573; width: 100%; }
+        
+        .requirements {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+        }
+        
+        .attempt-counter {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+        
+        .counter-number {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1976d2;
+        }
+        
+        .hash-display {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 11px;
+            word-break: break-all;
+            margin-top: 4px;
+        }
+        
+        .server-config {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+        
+        .config-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .config-input input {
+            flex: 1;
+        }
+        
+        .config-input button {
+            padding: 0 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Side - Registration Form -->
+        <div class="form-section">
+            <div class="header">
+                <h1>EduKhush Registration</h1>
+                <p>Multi-Device Security Testing</p>
+            </div>
+            
+            <div class="server-config">
+                <strong>🔧 Server Configuration:</strong>
+                <div class="config-input">
+                    <input type="text" id="serverUrl" placeholder="http://your-pc-ip:5000" value="http://localhost:5000">
+                    <button onclick="updateServerUrl()">Update</button>
+                </div>
+                <small>Your PC IP: <span id="currentIp">Detecting...</span></small>
+            </div>
+            
+            <div class="attempt-counter">
+                <div>Registration Attempts</div>
+                <div class="counter-number" id="attemptCount">0</div>
+            </div>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    <div class="error-message" id="nameError">Name must be 3-50 characters with letters only</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    <div class="error-message" id="emailError">Please enter a valid email address</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mobile">Mobile Number *</label>
+                    <input type="tel" id="mobile" name="mobile" placeholder="Enter 10-digit mobile number" required>
+                    <div class="error-message" id="mobileError">Please enter a valid 10-digit Indian mobile number</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    <div class="password-strength">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                    <div class="requirements">
+                        • 8+ characters • Upper & lower case • Numbers
+                    </div>
+                    <div class="error-message" id="passwordError">Password must contain uppercase, lowercase, numbers</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                    <div class="error-message" id="confirmPasswordError">Passwords do not match</div>
+                </div>
+                
+                <button type="submit" class="btn" id="submitBtn">Register Now</button>
+            </form>
+            
+            <div id="result" class="result"></div>
+        </div>
+        
+        <!-- Right Side - Device Information -->
+        <div class="info-section">
+            <div class="header">
+                <h1>Device Fingerprint</h1>
+                <p>Real-time Security Monitoring</p>
+            </div>
+            
+            <div class="device-info">
+                <strong>🖥️ Machine Information</strong>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Machine Hash</div>
+                        <div class="info-value hash-display" id="machineHash">Calculating...</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Device Hash</div>
+                        <div class="info-value hash-display" id="deviceHash">Calculating...</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Screen Resolution</div>
+                        <div class="info-value" id="screenResolution">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">CPU Cores</div>
+                        <div class="info-value" id="cpuCores">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Device Memory</div>
+                        <div class="info-value" id="deviceMemory">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Timezone</div>
+                        <div class="info-value" id="timezone">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Browser</div>
+                        <div class="info-value" id="browser">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">OS</div>
+                        <div class="info-value" id="os">-</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="device-info">
+                <strong>📊 Security Limits Status</strong>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Machine Registrations</div>
+                        <div class="info-value" id="machineCount">-/- (24h)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Device Registrations</div>
+                        <div class="info-value" id="deviceCount">-/- (24h)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">IP Registrations</div>
+                        <div class="info-value" id="ipCount">-/- (1h)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">API Rate Limit</div>
+                        <div class="info-value" id="apiLimit">-/- (1m)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="device-info">
+                <strong>🌐 Connection Info</strong>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Server URL</div>
+                        <div class="info-value" id="currentServerUrl">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Your IP</div>
+                        <div class="info-value" id="clientIp">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Network</div>
+                        <div class="info-value" id="networkType">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let attemptCount = 0;
+        let machineHash = '';
+        let deviceHash = '';
+        let SERVER_URL = 'http://localhost:5000';
+
+        // Get client IP
+        async function getClientIP() {
+            try {
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                return data.ip;
+            } catch (error) {
+                return 'unknown';
+            }
+        }
+
+        // Device fingerprinting data collection
+        function collectDeviceData() {
+            const data = {
+                screenResolution: `${screen.width}x${screen.height}`,
+                colorDepth: screen.colorDepth,
+                hardwareConcurrency: navigator.hardwareConcurrency || 'unknown',
+                deviceMemory: navigator.deviceMemory || 'unknown',
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                language: navigator.language,
+                platform: navigator.platform,
+                userAgent: navigator.userAgent,
+                acceptEncoding: 'gzip, deflate, br',
+                connection: 'keep-alive'
+            };
+            
+            return data;
+        }
+
+        // Update device info display
+        async function updateDeviceInfo() {
+            const deviceData = collectDeviceData();
+            
+            // Update basic info
+            document.getElementById('screenResolution').textContent = deviceData.screenResolution;
+            document.getElementById('colorDepth').textContent = deviceData.colorDepth + ' bit';
+            document.getElementById('cpuCores').textContent = deviceData.hardwareConcurrency;
+            document.getElementById('deviceMemory').textContent = deviceData.deviceMemory + ' GB';
+            document.getElementById('timezone').textContent = deviceData.timezone;
+            
+            // Detect browser and OS
+            const browser = detectBrowser(deviceData.userAgent);
+            const os = detectOS(deviceData.userAgent);
+            document.getElementById('browser').textContent = browser;
+            document.getElementById('os').textContent = os;
+            
+            // Generate hashes (simulated)
+            const hashes = generateHashes(deviceData);
+            document.getElementById('machineHash').textContent = hashes.machineHash;
+            document.getElementById('deviceHash').textContent = hashes.deviceHash;
+            
+            // Update security limits (simulated)
+            document.getElementById('machineCount').textContent = `${attemptCount}/5 (24h)`;
+            document.getElementById('deviceCount').textContent = `${attemptCount}/5 (24h)`;
+            document.getElementById('ipCount').textContent = `${attemptCount}/30 (1h)`;
+            document.getElementById('apiLimit').textContent = `${attemptCount % 100}/100 (1m)`;
+            
+            // Update connection info
+            document.getElementById('currentServerUrl').textContent = SERVER_URL;
+            document.getElementById('clientIp').textContent = await getClientIP();
+            document.getElementById('networkType').textContent = navigator.connection ? 
+                (navigator.connection.effectiveType || 'unknown') : 'unknown';
+        }
+
+        // Browser detection
+        function detectBrowser(userAgent) {
+            const ua = userAgent.toLowerCase();
+            if (ua.includes('chrome') && !ua.includes('edg')) return 'Chrome';
+            if (ua.includes('firefox')) return 'Firefox';
+            if (ua.includes('safari') && !ua.includes('chrome')) return 'Safari';
+            if (ua.includes('edg')) return 'Edge';
+            if (ua.includes('opera') || ua.includes('opr/')) return 'Opera';
+            return 'Unknown';
+        }
+
+        // OS detection
+        function detectOS(userAgent) {
+            const ua = userAgent.toLowerCase();
+            if (ua.includes('windows')) return 'Windows';
+            if (ua.includes('mac os')) return 'MacOS';
+            if (ua.includes('linux')) return 'Linux';
+            if (ua.includes('android')) return 'Android';
+            if (ua.includes('ios') || ua.includes('iphone')) return 'iOS';
+            return 'Unknown';
+        }
+
+        // Generate hashes (simulating backend logic)
+        function generateHashes(deviceData) {
+            const machineData = {
+                deviceMemory: deviceData.deviceMemory,
+                hardwareConcurrency: deviceData.hardwareConcurrency,
+                screenResolution: deviceData.screenResolution,
+                timezone: deviceData.timezone,
+                platform: deviceData.platform
+            };
+            
+            const browserData = {
+                userAgent: deviceData.userAgent,
+                acceptEncoding: deviceData.acceptEncoding,
+                connection: deviceData.connection,
+                language: deviceData.language
+            };
+            
+            // Simple hash simulation
+            machineHash = 'machine_' + btoa(JSON.stringify(machineData)).substring(0, 40) + '...';
+            deviceHash = 'device_' + btoa(JSON.stringify(browserData)).substring(0, 40) + '...';
+            
+            return { machineHash, deviceHash };
+        }
+
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', function(e) {
+            const password = e.target.value;
+            const strengthBar = document.getElementById('strengthBar');
+            let strength = 0;
+            
+            if (password.length >= 8) strength += 1;
+            if (/[a-z]/.test(password)) strength += 1;
+            if (/[A-Z]/.test(password)) strength += 1;
+            if (/[0-9]/.test(password)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+            
+            strengthBar.className = 'strength-bar';
+            if (password.length === 0) {
+                strengthBar.style.width = '0%';
+            } else if (strength <= 2) {
+                strengthBar.classList.add('weak');
+            } else if (strength <= 4) {
+                strengthBar.classList.add('medium');
+            } else {
+                strengthBar.classList.add('strong');
+            }
+        });
+
+        // Server URL update
+        function updateServerUrl() {
+            const newUrl = document.getElementById('serverUrl').value.trim();
+            if (newUrl) {
+                SERVER_URL = newUrl;
+                updateDeviceInfo();
+                alert(`Server URL updated to: ${SERVER_URL}`);
+            }
+        }
+
+        // Auto-reset form with new data
+        function resetForm() {
+            const domains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'test.com'];
+            const names = ['Aarav Sharma', 'Priya Patel', 'Rohan Kumar', 'Anjali Singh', 'Vikram Gupta'];
+            
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            const randomDomain = domains[Math.floor(Math.random() * domains.length)];
+            const randomEmail = `test${Date.now()}@${randomDomain}`;
+            const randomMobile = '9' + Math.floor(100000000 + Math.random() * 900000000);
+            const randomPassword = 'Test@123';
+            
+            document.getElementById('name').value = randomName;
+            document.getElementById('email').value = randomEmail;
+            document.getElementById('mobile').value = randomMobile;
+            document.getElementById('password').value = randomPassword;
+            document.getElementById('confirmPassword').value = randomPassword;
+            
+            document.getElementById('password').dispatchEvent(new Event('input'));
+        }
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Registering...';
+            
+            const formData = new FormData(this);
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                mobile: formData.get('mobile'),
+                password: formData.get('password'),
+                confirmPassword: formData.get('confirmPassword')
+            };
+            
+            const deviceData = collectDeviceData();
+            
+            try {
+                const response = await fetch(`${SERVER_URL}/api/auth/student/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Screen-Resolution': deviceData.screenResolution,
+                        'Color-Depth': deviceData.colorDepth.toString(),
+                        'Hardware-Concurrency': deviceData.hardwareConcurrency.toString(),
+                        'Device-Memory': deviceData.deviceMemory.toString(),
+                        'Timezone': deviceData.timezone,
+                        'Accept-Language': deviceData.language,
+                        'User-Agent': deviceData.userAgent,
+                        'Accept-Encoding': deviceData.acceptEncoding,
+                        'Connection': deviceData.connection
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                const resultDiv = document.getElementById('result');
+                
+                attemptCount++;
+                document.getElementById('attemptCount').textContent = attemptCount;
+                
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.style.display = 'block';
+                    resultDiv.innerHTML = `
+                        <strong>✅ Registration Successful!</strong><br>
+                        ${result.message}<br><br>
+                        <strong>Student ID:</strong> ${result.data.id}<br>
+                        <strong>Email:</strong> ${result.data.email}<br>
+                        <strong>Device:</strong> ${result.data.device.browser} on ${result.data.device.os}
+                    `;
+                    
+                    setTimeout(() => {
+                        resetForm();
+                        resultDiv.style.display = 'none';
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Register Next Student';
+                    }, 2000);
+                    
+                } else {
+                    resultDiv.className = 'result error-result';
+                    resultDiv.style.display = 'block';
+                    resultDiv.innerHTML = `
+                        <strong>❌ Registration Failed!</strong><br>
+                        ${result.message}<br><br>
+                        ${result.errors ? result.errors.map(err => 
+                            `<strong>${err.field}:</strong> ${err.message}<br>`
+                        ).join('') : ''}
+                        ${result.code ? `<br><small>Error Code: ${result.code}</small>` : ''}
+                    `;
+                    
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Try Again';
+                }
+                
+                updateDeviceInfo();
+                
+            } catch (error) {
+                const resultDiv = document.getElementById('result');
+                resultDiv.className = 'result error-result';
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `
+                    <strong>❌ Connection Error!</strong><br>
+                    Cannot connect to server: ${SERVER_URL}<br>
+                    Error: ${error.message}<br><br>
+                    <small>Make sure your backend is running and accessible</small>
+                `;
+                
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Try Again';
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Get and display current IP
+            try {
+                const response = await fetch('https://api64.ipify.org?format=json');
+                const data = await response.json();
+                document.getElementById('currentIp').textContent = data.ip;
+                document.getElementById('serverUrl').value = `http://${data.ip}:5000`;
+                SERVER_URL = `http://${data.ip}:5000`;
+            } catch (error) {
+                document.getElementById('currentIp').textContent = 'Unable to detect';
+            }
+            
+            updateDeviceInfo();
+            resetForm();
+            
+            // Update device info every 5 seconds
+            setInterval(updateDeviceInfo, 5000);
+        });
+    </script>
+</body>
+</html>
